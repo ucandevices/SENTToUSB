@@ -34,6 +34,8 @@ A commercial SENT analyzer from an automotive tool vendor typically costs hundre
 | **PB0** | SENT **TX** — TIM3 CH3 output compare (toggle, AF1), DMA-driven |
 | USB | Full-speed CDC (Virtual COM Port, no driver needed on Win10+) |
 
+KiCad sources, schematic PDF and JLCPCB fab files: [`hardware/1ch/`](hardware/1ch/).
+
 ---
 
 ## How RX works
@@ -314,3 +316,7 @@ Yes — STM32F042G4 firmware in this repository, SENT protocol layer in [open-se
 - Product page: https://ucandevices.github.io/sentusb.html
 - All uCanDevices products: https://ucandevices.github.io/
 - Contact: devices.ucan@gmail.com
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the firmware, the host tools and the hardware design files in `hardware/`. Third-party parts keep their own licenses (STM32 HAL/CMSIS in `Drivers/` and the ST USB device library in `Middlewares/`).

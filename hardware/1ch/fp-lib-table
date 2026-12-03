@@ -1,0 +1,7 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "JCL_Custom_Library") (type "KiCad") (uri "${KIPRJMOD}/JCL_Custom_Library.pretty") (options "") (descr ""))
+  (lib (name "AAA") (type "KiCad") (uri "${KIPRJMOD}/AAA.pretty") (options "") (descr ""))
+  (lib (name "usb_ccb_custom") (type "KiCad") (uri "${KIPRJMOD}/usb_ccb_custom.pretty") (options "") (descr ""))
+  (lib (name "PCM_JLCPCB") (type "KiCad") (uri "${KICAD9_3RD_PARTY}/footprints/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.pretty") (options "") (descr "JLCPCB library from the KiCad Plugin and Content Manager")))
