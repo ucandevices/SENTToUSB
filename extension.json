@@ -1,0 +1,13 @@
+{
+    "version": "1.0.0",
+    "apiVersion": "1.0.0",
+    "author": "uCanDevices",
+    "description": "SENT (SAE J2716) sensor decoder: status, data and CRC per message, pause pulses, nibble view",
+    "name": "SENT Protocol (SAE J2716)",
+    "extensions": {
+        "SENT J2716": {
+            "type": "HighLevelAnalyzer",
+            "entryPoint": "SENT.SentAnalyzer"
+        }
+    }
+}
