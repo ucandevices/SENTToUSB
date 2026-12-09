@@ -3,7 +3,7 @@
 [![Buy on Tindie](https://img.shields.io/badge/Tindie-Buy_SENT_USB_Converter-fb5b1b?logo=tindie&logoColor=white)](https://www.tindie.com/products/lll7/sent-j2716-usb-converter/)
 [![Buy on Lectronz](https://img.shields.io/badge/Lectronz-Buy_in_EU-5468ff)](https://lectronz.com/stores/ucandevices)
 [![Product page](https://img.shields.io/badge/docs-ucandevices.github.io-1f6feb)](https://ucandevices.github.io/sentusb.html)
-[![Saleae Logic 2 SENT decoder](https://img.shields.io/badge/Saleae_Logic_2-SENT_decoder-7b3fe4)](#saleae-logic-2-sent-decoders)
+[![Saleae Logic 2 SENT decoder](https://img.shields.io/badge/Saleae_Logic_2-SENT_decoder-7b3fe4)](https://github.com/ucandevices/saleae-sent-analyzer)
 
 > **Open source USB dongle that decodes SAE J2716 / ISO 21097 SENT automotive sensors. Auto-learns tick period, nibble count and CRC mode. Plug-and-play virtual COM port on Windows, Linux and macOS — no proprietary drivers.**
 
@@ -28,62 +28,8 @@ A commercial SENT analyzer from an automotive tool vendor typically costs hundre
 
 ## Saleae Logic 2 SENT decoders
 
-Free SENT decoders for Saleae Logic 2. They show the status, data nibbles and
-CRC of every message on the waveform and in the data table, with a CRC check.
-Both were tested on signals from this converter.
-
-![SENT messages decoded in Logic 2](https://raw.githubusercontent.com/ucandevices/SENTToUSB/master/docs/logic2/messages.png)
-
-| | Python extension (Logic 2 Marketplace) | C++ analyzer (more features) |
-|---|---|---|
-| Install | Logic 2 → Extensions → search **SENT** → Install | Download from the [release](https://github.com/ucandevices/SENTToUSB/releases/tag/logic2-sent-analyzer-v1.0.0), see below |
-| Input | Async Serial (1 Mbit/s) on the SENT channel | The SENT channel directly |
-| Tick period | Fixed setting, ±35 % | **Auto** (measured from the sync pulses) or fixed |
-| Data nibbles | Fixed 1–8 | **Auto** (counted in every message) or fixed 1–8 |
-| Decode time, 10 s capture with 7,000 messages | 3.5 s | 1.1 s |
-| Simulated data on Logic's demo device | No | Yes |
-| Platforms | Windows, Linux, macOS | Windows x64, Linux x64; macOS: build from source |
-
-Both decoders support 1–8 data nibbles, pause pulses, CRC over status and data
-or over data only, and the 0x03, 0x05 and J2716 legacy (FEB2008) CRCs. Both
-have a nibble view that labels every pulse:
-
-![Sync, status, data, CRC and pause pulses](https://raw.githubusercontent.com/ucandevices/SENTToUSB/master/docs/logic2/nibbles.png)
-
-### Python extension: quick start
-
-1. **Capture** the SENT line at **10 MS/s or more**. 24 MS/s on a Logic 8 is
-   plenty.
-2. **Add Async Serial** on the SENT channel with **Bit Rate 1000000** and the
-   other settings at their defaults. This decoder only uses the time of each
-   Async Serial frame, which is the falling edge of a SENT pulse.
-3. **Add SENT J2716** with **Input Analyzer = Async Serial**. Set **Tick
-   period** and **Data nibbles** to your sensor's values (3 µs and 6 nibbles
-   for most sensors), and set **CRC covers** and **CRC type**. This
-   converter's default format uses Data nibbles only and 0x03.
-
-<img src="https://raw.githubusercontent.com/ucandevices/SENTToUSB/master/docs/logic2/settings.png" alt="SENT J2716 settings" width="420">
-
-If every row is `ERR`, the Async Serial bit rate is too low. If every message
-is `CRC ERR`, change **CRC covers** or **CRC type**. Settings, data table
-columns, troubleshooting and limits are in the
-[decoder reference](https://github.com/ucandevices/SENTToUSB/blob/master/docs/logic2/README.md).
-
-### C++ analyzer: install
-
-1. From the [Logic 2 SENT decoders release](https://github.com/ucandevices/SENTToUSB/releases/tag/logic2-sent-analyzer-v1.0.0), download
-   `SentAnalyzer.dll` (Windows) or `libSentAnalyzer.so` (Linux) into a folder
-   of its own.
-2. In Logic 2, open Preferences, set **Custom Low Level Analyzers** to that
-   folder, and restart Logic 2.
-3. Under Analyzers, click **+**, choose **SENT (SAE J2716)** and select the
-   SENT channel. Leave Tick period and Data nibbles on Auto and set CRC
-   covers. Capture at 10 MS/s or more.
-
-Source code: the Python extension is `extension.json` and `SENT.py` in this
-repository, with tests in `tests/test_sent_hla.py`. The C++ analyzer's
-source, build steps and tests are in
-[open-sent-c/logic_plugin/SENTAnalyzer](https://github.com/ucandevices/open-sent-c/tree/master/logic_plugin/SENTAnalyzer).
+Free SENT decoders for Saleae Logic 2 (Marketplace extension and C++ analyzer):
+[saleae-sent-analyzer](https://github.com/ucandevices/saleae-sent-analyzer).
 
 ---
 
