@@ -175,6 +175,44 @@ messages are checked with the same CRC variant as the frame.
 
 ---
 
+## Saleae Logic 2 SENT decoders
+
+Two free decoders show SENT messages (status, data nibbles, CRC check) on the
+waveform and in the data table of Saleae Logic 2. Both were tested on signals
+from this converter.
+
+| | C++ analyzer (more features) | Python extension (Logic 2 Marketplace) |
+|---|---|---|
+| Install | Download from the [release](https://github.com/ucandevices/SENTToUSB/releases/tag/logic2-sent-analyzer-v1.0.0), see below | Logic 2 → Extensions → search **SENT** → Install |
+| Input | The SENT channel directly | Async Serial (1 Mbit/s) on the SENT channel |
+| Tick period | **Auto** (measured from the sync pulses) or fixed | Fixed setting, ±35 % |
+| Data nibbles | **Auto** (counted in every message) or fixed 1–8 | Fixed 1–8 |
+| Decode time, 10 s capture with 7,000 messages | 1.1 s | 3.5 s |
+| Simulated data on Logic's demo device | Yes | No |
+| Platforms | Windows x64, Linux x64; macOS: build from source | Windows, Linux, macOS |
+
+Both decoders support 1–8 data nibbles, pause pulses, CRC over status and
+data or over data only, and the 0x03, 0x05 and J2716 legacy (FEB2008) CRCs.
+Both also have a nibble view that labels every pulse.
+
+**Install the C++ analyzer**
+
+1. From the [Logic 2 SENT analyzer release](https://github.com/ucandevices/SENTToUSB/releases/tag/logic2-sent-analyzer-v1.0.0),
+   download `SentAnalyzer.dll` (Windows) or `libSentAnalyzer.so` (Linux) into a
+   folder of its own.
+2. In Logic 2, open Preferences, set **Custom Low Level Analyzers** to that
+   folder, and restart Logic 2.
+3. Under Analyzers, click **+**, choose **SENT (SAE J2716)** and select the SENT
+   channel. Leave Tick period and Data nibbles on Auto, and set CRC covers
+   (`Data nibbles only` for this converter's default format). Capture at
+   10 MS/s or more.
+
+Source, build steps and tests:
+[open-sent-c/logic_plugin/SENTAnalyzer](https://github.com/ucandevices/open-sent-c/tree/master/logic_plugin/SENTAnalyzer).
+Python extension source: [saleae-sent-analyzer](https://github.com/ucandevices/saleae-sent-analyzer).
+
+---
+
 ## Python scripts
 
 | Script | Purpose |
