@@ -327,4 +327,12 @@ Yes — STM32F042G4 firmware in this repository, SENT protocol layer in [open-se
 
 ## License
 
-MIT, see [LICENSE](LICENSE). This covers the firmware, the host tools and the hardware design files in `hardware/`. Third-party parts keep their own licenses (STM32 HAL/CMSIS in `Drivers/` and the ST USB device library in `Middlewares/`).
+Open hardware: every part of the project is under an open licence.
+
+| Part | Licence | Files |
+|---|---|---|
+| Hardware design | [MIT](LICENSE) | `hardware/`: KiCad schematic, PCB, libraries, BOM, gerbers |
+| Firmware and host tools | [MIT](LICENSE) | `Core/`, `USB_DEVICE/`, Python scripts |
+| Documentation | [CC-BY-4.0](LICENSE-DOCS) | `README.md` and the other `.md` files |
+
+Third-party parts keep their own licences: STM32 HAL and CMSIS in `Drivers/` (BSD-3-Clause, Apache-2.0), and the ST USB device library in `Middlewares/` (ST SLA0044, which allows its use on ST microcontrollers only).
